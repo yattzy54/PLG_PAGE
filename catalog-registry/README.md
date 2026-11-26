@@ -1,42 +1,26 @@
-# PlugKeeper Remote Catalog Registry
+# PlugKeeper Online Catalog
 
-Статический реестр онлайн-каталога PlugKeeper v1.
+Публичный каталог — один файл `catalog.json`:
 
-## Структура
-- `data/vendors.json` — справочник вендоров и однозначных `auManufacturerCodes`
-- `data/vendor_aliases.json` — алиасы производителей
-- `data/taxonomy.json` — срез встроенной таксономии `TaxonomyCatalog`
-- `data/plugins.json` — записи плагинов с точными ключами `au:` и `bundle:`
-- `scripts/build_registry.py` — детерминированный генератор и валидатор
-- `schema/` — JSON-схемы контракта v1
-- `fixtures/` — общие тестовые фикстуры RC-00
-
-## Сборка
-```bash
-python3 catalog-registry/scripts/build_registry.py \
-  --data-dir catalog-registry/data \
-  --out-dir catalog-registry/dist \
-  --version 2026.11.26-1 \
-  --generated-at 2026-11-26T12:00:00Z
+```json
+{ "version": "2026.11.26-120000", "plugins": [
+  { "keys": ["au:aufx.FbQ3.FabF", "bundle:com.fabfilter.Pro-Q.AU.3"], "name": "FabFilter Pro-Q 3", "vendor": "FabFilter",
+    "pluginType": "effect", "category": "fx.eq", "subcategory": "fx.eq.parametric",
+    "productURL": "https://…", "docsURL": "https://…" } ] }
 ```
 
-## Тесты
+Совпадение с плагином идёт только по `keys`; остальные поля необязательны (кроме `name`). `hardwareModel` — опционально.
+
+- `data/catalog.json` — исходные записи (без `version`).
+- `data/taxonomy.json` — срез встроенной таксономии (сверяется тестом `RemoteCatalogTaxonomyParityTests`).
+- `scripts/build_catalog.py` — проверка данных и сборка `catalog.json` с версией.
+
 ```bash
 python3 -m unittest discover -s catalog-registry/tests -v
+python3 catalog-registry/scripts/build_catalog.py --out catalog-registry/dist/catalog.json --version 2026.11.26-1
 ```
 
-## Сохранение выпусков и откат
-```bash
-python3 catalog-registry/scripts/retain_releases.py --site-url https://<owner>.github.io/<repo> --out-dir catalog-registry/dist
-python3 catalog-registry/scripts/build_registry.py --data-dir catalog-registry/data --out-dir catalog-registry/dist --rollback-to <версия>
-```
-
-## Обновление данных
-Промт для агента: [docs/catalog-update-prompt.md](../docs/catalog-update-prompt.md).
-
-## Публикация
-Pages включён в публичном репозитории `yattzy54/PLG_PAGE` (Settings → Pages → Source: GitHub Actions). Файлы для него лежат в `publish/`; копирует их скрипт:
-```bash
-catalog-registry/scripts/export_to_publish_repo.sh <путь к клону PLG_PAGE>
-```
-Скрипт ничего не коммитит и не пушит. Затем в клоне: `git add -A && git commit && git push`.
+## Как данные попадают в каталог
+1. Клиент скачивает `catalog.json`, сравнивает с ним свои ручные классификации и по кнопке «Отправить правки…» копирует дифф (JSON-массив записей) и открывает GitHub Issue в `PLG_PAGE`.
+2. Раз в неделю агент обрабатывает Issue: [docs/catalog-update-prompt.md](../docs/catalog-update-prompt.md).
+3. Публикация: [docs/catalog-publish-prompt.md](../docs/catalog-publish-prompt.md). Файлы для `PLG_PAGE` копирует `scripts/export_to_publish_repo.sh <клон PLG_PAGE>` (ничего не коммитит и не пушит); workflow из `publish/` выкладывает `catalog.json` на GitHub Pages.

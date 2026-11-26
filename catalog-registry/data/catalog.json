@@ -1,0 +1,42 @@
+{
+  "plugins": [
+    {
+      "category": "fx.eq",
+      "docsURL": "https://www.fabfilter.com/help/pro-q-3/",
+      "keys": [
+        "au:aufx.FbQ3.FabF",
+        "bundle:com.fabfilter.Pro-Q.AU.3"
+      ],
+      "name": "FabFilter Pro-Q 3",
+      "pluginType": "effect",
+      "productURL": "https://www.fabfilter.com/products/pro-q-3-equalizer-plug-in",
+      "subcategory": "fx.eq.parametric",
+      "vendor": "FabFilter"
+    },
+    {
+      "category": "fx.reverb",
+      "docsURL": "https://valhalladsp.com/faq/",
+      "keys": [
+        "au:aufx.VntV.Valh",
+        "bundle:com.valhalladsp.ValhallaVintageVerb"
+      ],
+      "name": "ValhallaVintageVerb",
+      "pluginType": "effect",
+      "productURL": "https://valhalladsp.com/shop/reverb/valhalla-vintage-verb/",
+      "subcategory": "fx.reverb.hall",
+      "vendor": "Valhalla DSP"
+    },
+    {
+      "category": "fx.delay",
+      "docsURL": "https://www.soundtoys.com/documentation/",
+      "keys": [
+        "au:aufx.Echo.Sdty"
+      ],
+      "name": "EchoBoy",
+      "pluginType": "effect",
+      "productURL": "https://www.soundtoys.com/product/echoboy/",
+      "subcategory": "fx.delay.analog",
+      "vendor": "Soundtoys"
+    }
+  ]
+}

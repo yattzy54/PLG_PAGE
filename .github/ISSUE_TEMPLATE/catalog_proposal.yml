@@ -6,13 +6,13 @@ body:
   - type: markdown
     attributes:
       value: |
-        Please paste the JSON exported from PlugKeeper ("Propose to catalog").
+        Please paste the JSON copied from PlugKeeper (Settings → Online catalog → "Send corrections…").
         Do not include local file paths, license keys, or personal notes.
   - type: textarea
     id: proposal_json
     attributes:
       label: Proposal JSON
-      description: Paste the exact JSON copied from PlugKeeper.
+      description: Paste the exact JSON array copied from PlugKeeper.
       render: json
     validations:
       required: true

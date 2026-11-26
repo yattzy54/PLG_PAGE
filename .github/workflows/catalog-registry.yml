@@ -1,10 +1,6 @@
-name: Remote Catalog Registry
+name: Online Catalog
 
 on:
-  pull_request:
-    paths:
-      - "catalog-registry/**"
-      - ".github/workflows/catalog-registry.yml"
   push:
     branches:
       - main
@@ -12,61 +8,32 @@ on:
       - "catalog-registry/**"
       - ".github/workflows/catalog-registry.yml"
   workflow_dispatch:
-    inputs:
-      rollback_to:
-        description: "Версия сохранённого выпуска для отката (пусто — обычная публикация)"
-        required: false
-        default: ""
 
 permissions:
   contents: read
 
-env:
-  SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
-
 jobs:
-  validate:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Run registry unit tests
+      - name: Run catalog tests
         run: python3 -m unittest discover -s catalog-registry/tests -v
-      - name: Retain previously published releases
+      - name: Build catalog.json
         run: |
-          python3 catalog-registry/scripts/retain_releases.py \
-            --site-url "$SITE_URL" \
-            --out-dir catalog-registry/dist
-      - name: Build static registry artifact
-        env:
-          ROLLBACK_TO: ${{ github.event.inputs.rollback_to }}
-        run: |
-          if [ -n "$ROLLBACK_TO" ]; then
-            python3 catalog-registry/scripts/build_registry.py \
-              --data-dir catalog-registry/data \
-              --out-dir catalog-registry/dist \
-              --rollback-to "$ROLLBACK_TO"
-          else
-            # Версия и время выпуска выводятся из коммита: одна ревизия даёт одни и те же байты.
-            GENERATED_AT="$(TZ=UTC git show -s --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ HEAD)"
-            VERSION="$(TZ=UTC git show -s --format=%cd --date=format-local:%Y.%m.%d-%H%M%S HEAD)-$(git rev-parse --short=8 HEAD)"
-            python3 catalog-registry/scripts/build_registry.py \
-              --data-dir catalog-registry/data \
-              --out-dir catalog-registry/dist \
-              --version "$VERSION" \
-              --generated-at "$GENERATED_AT"
-          fi
+          # Версия выводится из коммита: одна ревизия даёт одни и те же байты.
+          VERSION="$(TZ=UTC git show -s --format=%cd --date=format-local:%Y.%m.%d-%H%M%S HEAD)"
+          python3 catalog-registry/scripts/build_catalog.py --out catalog-registry/dist/catalog.json --version "$VERSION"
       - name: Upload Pages artifact
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
           path: catalog-registry/dist
 
   deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: validate
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write

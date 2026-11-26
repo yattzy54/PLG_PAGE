@@ -1,10 +1,10 @@
 # Модерация предложений в онлайн-каталог
 
-1. Пользователь формирует JSON в приложении (без локальных путей, пользовательских имён, заметок, тегов и лицензий) и открывает Issue по шаблону `catalog_proposal.yml`.
-2. Модератор проверяет:
-   - происхождение точных `CatalogKey` (`au:` и `bundle:`);
-   - соответствие `vendorId` из `catalog-registry/data/vendors.json`;
-   - принадлежность `subcategory` к `category` по `catalog-registry/data/taxonomy.json`;
-   - корректность `productURL` / `docsURL` (только `https://`).
-3. После проверки модератор добавляет запись в `catalog-registry/data/plugins.json` и открывает PR.
-4. CI запускает `python3 -m unittest discover -s catalog-registry/tests -v` и `build_registry.py` перед публикацией.
+Раз в неделю агент (см. [docs/catalog-update-prompt.md](../docs/catalog-update-prompt.md)) забирает открытые Issue с меткой `catalog-proposal` и вносит подтверждённые записи в `catalog-registry/data/catalog.json`.
+
+Проверяется:
+- происхождение точных ключей (`au:` и `bundle:`): ключи берутся из предложения или подтверждаются Info.plist, страницей вендора, документацией;
+- принадлежность `subcategory` к `category` по `data/taxonomy.json`;
+- `productURL` / `docsURL` только `https://`.
+
+Формат и правила проверки заданы в `scripts/build_catalog.py`; CI запускает `python3 -m unittest discover -s catalog-registry/tests` и сборку.
