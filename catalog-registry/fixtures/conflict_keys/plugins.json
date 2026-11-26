@@ -1,0 +1,28 @@
+[
+  {
+    "canonicalName": "Alpha",
+    "category": "fx.eq",
+    "confidence": 0.9,
+    "keys": [
+      "au:aufx.AlPh.FabF"
+    ],
+    "pluginId": "vendor.alpha",
+    "pluginType": "effect",
+    "subcategory": "eq.parametric",
+    "updatedAt": "2026-11-26T12:00:00Z",
+    "vendorId": "fabfilter"
+  },
+  {
+    "canonicalName": "Beta",
+    "category": "fx.eq",
+    "confidence": 0.9,
+    "keys": [
+      "au:aufx.AlPh.FabF"
+    ],
+    "pluginId": "vendor.beta",
+    "pluginType": "effect",
+    "subcategory": "eq.parametric",
+    "updatedAt": "2026-11-26T12:00:00Z",
+    "vendorId": "fabfilter"
+  }
+]

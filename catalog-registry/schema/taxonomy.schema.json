@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PlugKeeper Remote Catalog Taxonomy v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "categories"],
+  "properties": {
+    "schemaVersion": { "type": "integer", "const": 1 },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "group", "subcategories"],
+        "properties": {
+          "key": { "type": "string", "minLength": 1 },
+          "group": { "type": "string", "enum": ["effects", "instruments", "midi", "special"] },
+          "subcategories": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    }
+  }
+}

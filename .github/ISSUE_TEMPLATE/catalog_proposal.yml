@@ -1,0 +1,25 @@
+name: Catalog Proposal
+description: Propose a verified plugin classification entry for PlugKeeper Remote Catalog
+title: "[Catalog]: "
+labels: ["catalog-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please paste the JSON exported from PlugKeeper ("Propose to catalog").
+        Do not include local file paths, license keys, or personal notes.
+  - type: textarea
+    id: proposal_json
+    attributes:
+      label: Proposal JSON
+      description: Paste the exact JSON copied from PlugKeeper.
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: source_notes
+    attributes:
+      label: Verification Notes
+      description: Optional vendor page or documentation URL confirming the plugin IDs.
+    validations:
+      required: false

@@ -1,0 +1,13 @@
+{
+  "categories": [
+    {
+      "group": "effects",
+      "key": "fx.eq",
+      "subcategories": [
+        "eq.parametric",
+        "none"
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

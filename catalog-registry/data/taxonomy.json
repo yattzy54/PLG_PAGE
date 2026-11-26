@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 1,
+  "categories": [
+    {
+      "key": "fx.eq",
+      "group": "effects",
+      "subcategories": [
+        "fx.eq.parametric",
+        "fx.eq.dynamic",
+        "fx.eq.pultec",
+        "fx.eq.neve",
+        "fx.eq.api",
+        "fx.eq.ssl",
+        "fx.eq.mastering",
+        "fx.eq.graphic"
+      ]
+    },
+    {
+      "key": "fx.filter",
+      "group": "effects",
+      "subcategories": [
+        "fx.filter.resonant",
+        "fx.filter.formant",
+        "fx.filter.auto"
+      ]
+    },
+    {
+      "key": "fx.compressor",
+      "group": "effects",
+      "subcategories": [
+        "fx.compressor.fet",
+        "fx.compressor.opto",
+        "fx.compressor.vca",
+        "fx.compressor.variMu",
+        "fx.compressor.diode",
+        "fx.compressor.distressor",
+        "fx.compressor.digital",
+        "fx.compressor.multiband",
+        "fx.compressor.transient"
+      ]
+    },
+    {
+      "key": "fx.limiter",
+      "group": "effects",
+      "subcategories": [
+        "fx.limiter.transparent",
+        "fx.limiter.colored",
+        "fx.limiter.truePeak"
+      ]
+    },
+    {
+      "key": "fx.gate",
+      "group": "effects",
+      "subcategories": []
+    },
+    {
+      "key": "fx.deesser",
+      "group": "effects",
+      "subcategories": []
+    },
+    {
+      "key": "fx.channelStrip",
+      "group": "effects",
+      "subcategories": [
+        "fx.channelStrip.ssl",
+        "fx.channelStrip.neve",
+        "fx.channelStrip.api",
+        "fx.channelStrip.emi",
+        "fx.channelStrip.universal"
+      ]
+    },
+    {
+      "key": "fx.saturation",
+      "group": "effects",
+      "subcategories": [
+        "fx.saturation.tape",
+        "fx.saturation.tube",
+        "fx.saturation.console",
+        "fx.saturation.clipper",
+        "fx.saturation.multiband",
+        "fx.saturation.pedal",
+        "fx.saturation.lofi"
+      ]
+    },
+    {
+      "key": "fx.amp",
+      "group": "effects",
+      "subcategories": [
+        "fx.amp.highGain",
+        "fx.amp.british",
+        "fx.amp.clean",
+        "fx.amp.bass",
+        "fx.amp.ir"
+      ]
+    },
+    {
+      "key": "fx.reverb",
+      "group": "effects",
+      "subcategories": [
+        "fx.reverb.plate",
+        "fx.reverb.hall",
+        "fx.reverb.room",
+        "fx.reverb.spring",
+        "fx.reverb.convolution",
+        "fx.reverb.shimmer"
+      ]
+    },
+    {
+      "key": "fx.delay",
+      "group": "effects",
+      "subcategories": [
+        "fx.delay.tape",
+        "fx.delay.analog",
+        "fx.delay.digital",
+        "fx.delay.creative"
+      ]
+    },
+    {
+      "key": "fx.modulation",
+      "group": "effects",
+      "subcategories": [
+        "fx.modulation.chorus",
+        "fx.modulation.flanger",
+        "fx.modulation.tremolo"
+      ]
+    },
+    {
+      "key": "fx.stereo",
+      "group": "effects",
+      "subcategories": [
+        "fx.stereo.imager",
+        "fx.stereo.pan",
+        "fx.stereo.haas"
+      ]
+    },
+    {
+      "key": "fx.pitch",
+      "group": "effects",
+      "subcategories": [
+        "fx.pitch.correction",
+        "fx.pitch.harmonizer",
+        "fx.pitch.tuner"
+      ]
+    },
+    {
+      "key": "fx.vocal",
+      "group": "effects",
+      "subcategories": [
+        "fx.vocal.chain",
+        "fx.vocal.doubler"
+      ]
+    },
+    {
+      "key": "fx.mastering",
+      "group": "effects",
+      "subcategories": [
+        "fx.mastering.suite"
+      ]
+    },
+    {
+      "key": "fx.restoration",
+      "group": "effects",
+      "subcategories": [
+        "fx.restoration.denoise",
+        "fx.restoration.declick",
+        "fx.restoration.dehum"
+      ]
+    },
+    {
+      "key": "fx.multi",
+      "group": "effects",
+      "subcategories": [
+        "fx.multi.rack",
+        "fx.multi.creative"
+      ]
+    },
+    {
+      "key": "fx.analyzer",
+      "group": "effects",
+      "subcategories": [
+        "fx.analyzer.spectrum",
+        "fx.analyzer.lufs",
+        "fx.analyzer.phase"
+      ]
+    },
+    {
+      "key": "fx.utility",
+      "group": "effects",
+      "subcategories": [
+        "fx.utility.routing",
+        "fx.utility.monitoring",
+        "fx.utility.generator"
+      ]
+    },
+    {
+      "key": "inst.synth",
+      "group": "instruments",
+      "subcategories": [
+        "inst.synth.wavetable",
+        "inst.synth.va",
+        "inst.synth.fm",
+        "inst.synth.bass"
+      ]
+    },
+    {
+      "key": "inst.sampler",
+      "group": "instruments",
+      "subcategories": []
+    },
+    {
+      "key": "inst.drums",
+      "group": "instruments",
+      "subcategories": [
+        "inst.drums.acoustic",
+        "inst.drums.machine",
+        "inst.drums.trigger"
+      ]
+    },
+    {
+      "key": "inst.keys",
+      "group": "instruments",
+      "subcategories": []
+    },
+    {
+      "key": "inst.orchestral",
+      "group": "instruments",
+      "subcategories": []
+    },
+    {
+      "key": "inst.unsorted",
+      "group": "instruments",
+      "subcategories": []
+    },
+    {
+      "key": "midi",
+      "group": "midi",
+      "subcategories": [
+        "midi.arp",
+        "midi.chords",
+        "midi.generator",
+        "midi.utility"
+      ]
+    },
+    {
+      "key": "system.shell",
+      "group": "special",
+      "subcategories": []
+    },
+    {
+      "key": "unsorted",
+      "group": "special",
+      "subcategories": []
+    }
+  ]
+}

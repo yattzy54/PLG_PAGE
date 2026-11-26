@@ -1,0 +1,16 @@
+{
+  "au:aufx.FbQ3.FabF": {
+    "canonicalName": "FabFilter Pro-Q 3",
+    "category": "fx.eq",
+    "confidence": 0.98,
+    "docsURL": "https://www.fabfilter.com/help/pro-q-3/",
+    "hardwareModel": null,
+    "isARA": false,
+    "pluginId": "fabfilter.pro-q-3",
+    "pluginType": "effect",
+    "productURL": "https://www.fabfilter.com/products/pro-q-3-equalizer-plug-in",
+    "subcategory": "eq.parametric",
+    "updatedAt": "2026-11-26T12:00:00Z",
+    "vendorId": "fabfilter"
+  }
+}
